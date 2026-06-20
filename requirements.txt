@@ -1,0 +1,15 @@
+pydantic>=2.0.0
+pyyaml
+httpx
+tqdm
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+nltk
+rouge-score
+scikit-learn
+datasets
+jinja2
+tabulate

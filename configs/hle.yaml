@@ -1,0 +1,35 @@
+experiment_name: hle_benchmark
+
+dataset:
+  hf_dataset: cais/hle
+  split: test
+  task_type: generative
+
+mapping:
+  question_field: question
+  answer_field: answer
+  options_field: options
+  context_field: null
+
+models:
+  - openai/gpt-oss-120b:free
+  - qwen/qwen3-next-80b-a3b-instruct:free
+  - meta-llama/llama-3.3-70b-instruct:free
+  - nvidia/nemotron-nano-9b-v2:free
+  - liquid/lfm-2.5-1.2b-thinking:free
+
+
+inference:
+  concurrency: 2
+
+  retries: 5
+  temperature: 0.0
+  max_tokens: 1024
+  seed: 42
+  top_p: 1.0
+
+prompting:
+  mode: direct_answer
+  template_version: v1
+
+checkpoint_every: 10
